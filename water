@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Water Tracker - PCSHS KP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;500&display=swap');
+
+        body { 
+            font-family: 'Kanit', sans-serif; 
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); 
+            display: flex; 
+            flex-direction: column; /* ปรับให้เรียงจากบนลงล่าง */
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            margin: 0; 
+            padding: 20px;
+        }
+
+        /* ส่วนของตราโรงเรียน */
+        .school-logo {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .school-logo img {
+            max-width: 300px; /* ปรับขนาดความกว้างตามต้องการ */
+            height: auto;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        .card { 
+            background: rgba(255, 255, 255, 0.9); 
+            padding: 2.5rem; 
+            border-radius: 30px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15); 
+            text-align: center; 
+            width: 380px;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 { color: #0277bd; font-size: 1.8rem; margin-bottom: 0.5rem; }
+        input { width: 90%; padding: 12px; margin: 10px 0; border: 2px solid #b3e5fc; border-radius: 15px; font-size: 16px; outline: none; }
+        button { background-color: #03a9f4; color: white; border: none; padding: 12px 25px; border-radius: 15px; cursor: pointer; font-size: 16px; width: 100%; font-weight: 500; transition: 0.3s; }
+        button:hover { background-color: #0288d1; transform: translateY(-2px); }
+
+        .result { margin-top: 20px; padding: 15px; background: #ffffff; border-radius: 15px; border-left: 5px solid #03a9f4; }
+        #remain { font-weight: bold; color: #e53935; }
+    </style>
+</head>
+<body>
+
+    <div class="school-logo">
+        <img src="สัญลักษณ์รอง - ตัวหนังสือสีกรม.png" alt="PCSHS KP Logo">
+    </div>
+
+    <div class="card">
+        <h1>💧 Water Tracker</h1>
+        <p>PCSHS Kamphaeng Phet</p>
+        <hr style="border: 1px solid #eee; margin: 15px 0;">
+        
+        <input type="number" id="weight" placeholder="น้ำหนักตัวของคุณ (กก.)">
+        <button onclick="calculateGoal()">ตั้งเป้าหมายการดื่มน้ำ</button>
+
+        <div id="tracker" style="display:none; margin-top: 20px;">
+            <p>เป้าหมายวันนี้: <span id="goalText" style="color:#0288d1; font-weight:bold;">0</span> มล.</p>
+            <input type="number" id="drinkInput" placeholder="ดื่มเพิ่มกี่ มล.?">
+            <button onclick="addWater()" style="background-color: #4caf50;">บันทึกการดื่ม</button>
+            
+            <div class="result">
+                ดื่มไปแล้ว: <span id="currentText" style="color:#43a047; font-weight:bold;">0</span> มล.<br>
+                ยังขาดอีก: <span id="remain">0</span> มล.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let goal = 0;
+        let current = 0;
+
+        function calculateGoal() {
+            const weight = document.getElementById('weight').value;
+            if (weight > 0) {
+                goal = Math.round(weight * 33);
+                document.getElementById('goalText').innerText = goal.toLocaleString();
+                document.getElementById('remain').innerText = goal.toLocaleString();
+                document.getElementById('tracker').style.display = 'block';
+            }
+        }
+
+        function addWater() {
+            const drink = parseFloat(document.getElementById('drinkInput').value);
+            if (drink > 0) {
+                current += drink;
+                let remaining = goal - current;
+                if (remaining < 0) remaining = 0;
+
+                document.getElementById('currentText').innerText = current.toLocaleString();
+                document.getElementById('remain').innerText = remaining.toLocaleString();
+                document.getElementById('drinkInput').value = '';
+
+                if (current >= goal) {
+                    alert("🎉 ยอดเยี่ยม! คุณดื่มน้ำครบตามเป้าหมายของชาว จภ.กพ. แล้ว!");
+                }
+            }
+        }
+    </script>
+</body>
+</html>
